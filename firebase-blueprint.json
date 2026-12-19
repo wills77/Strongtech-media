@@ -1,0 +1,308 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Authenticated user profile and editorial role assignment (PII restricted to owner and admin).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "editor", "writer", "journalist", "reader"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt"]
+    },
+    "Author": {
+      "title": "Author",
+      "description": "Public editorial staff profile for article bylines and author pages.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 100, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 120 },
+        "roleTitle": { "type": "string", "maxLength": 120 },
+        "bio": { "type": "string", "maxLength": 1000 },
+        "specialty": { "type": "string", "maxLength": 120 },
+        "initials": { "type": "string", "maxLength": 4 }
+      },
+      "required": ["id", "name", "roleTitle", "bio", "specialty", "initials"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Editorial section categories for navigation and archive filtering.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 100 },
+        "slug": { "type": "string", "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "description": { "type": "string", "maxLength": 400 },
+        "order": { "type": "number" }
+      },
+      "required": ["id", "name", "slug", "description", "order"]
+    },
+    "Article": {
+      "title": "Article",
+      "description": "Editorial news article or analysis piece with sources and key takeaways.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "maxLength": 160, "pattern": "^[a-z0-9\\-]+$" },
+        "title": { "type": "string", "maxLength": 240 },
+        "subtitle": { "type": "string", "maxLength": 500 },
+        "categoryId": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryName": { "type": "string", "maxLength": 100 },
+        "tags": { "type": "array", "description": "Up to 10 tags" },
+        "coverImage": { "type": "string", "maxLength": 600 },
+        "imageCaption": { "type": "string", "maxLength": 300 },
+        "authorId": { "type": "string", "maxLength": 100, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "summary": { "type": "string", "maxLength": 800 },
+        "keyTakeaways": { "type": "array", "description": "3 to 5 key points" },
+        "impactAnalysis": { "type": "string", "maxLength": 1600 },
+        "bodyParagraphs": { "type": "array", "description": "Structured sections with heading and body" },
+        "sources": { "type": "array", "description": "Original cited sources with name and URL" },
+        "readTimeMinutes": { "type": "number" },
+        "status": { "type": "string", "enum": ["draft", "review", "scheduled", "published"] },
+        "isFeatured": { "type": "boolean" },
+        "isDecisionRelated": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "viewsCount": { "type": "number" },
+        "publishedAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": [
+        "slug",
+        "title",
+        "subtitle",
+        "categoryId",
+        "categoryName",
+        "coverImage",
+        "authorId",
+        "authorName",
+        "summary",
+        "readTimeMinutes",
+        "status",
+        "isFeatured",
+        "isDemo",
+        "viewsCount",
+        "publishedAt",
+        "updatedAt"
+      ]
+    },
+    "TechnologyDecision": {
+      "title": "TechnologyDecision",
+      "description": "Tracked legal, regulatory, judicial, or strategic tech sector decision.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 240 },
+        "organization": { "type": "string", "maxLength": 160 },
+        "region": { "type": "string", "maxLength": 120 },
+        "decisionType": { "type": "string", "maxLength": 100 },
+        "announcedAt": { "type": "string", "maxLength": 40 },
+        "effectiveDate": { "type": "string", "maxLength": 80 },
+        "summary": { "type": "string", "maxLength": 1200 },
+        "affectedEntities": { "type": "string", "maxLength": 500 },
+        "consequences": { "type": "string", "maxLength": 1200 },
+        "officialSourceName": { "type": "string", "maxLength": 160 },
+        "officialSourceUrl": { "type": "string", "maxLength": 600 },
+        "status": { "type": "string", "enum": ["annoncée", "adoptée", "en vigueur", "suspendue", "contestée"] },
+        "isDemo": { "type": "boolean" },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": [
+        "title",
+        "organization",
+        "region",
+        "decisionType",
+        "announcedAt",
+        "summary",
+        "affectedEntities",
+        "consequences",
+        "officialSourceName",
+        "status",
+        "isDemo",
+        "updatedAt"
+      ]
+    },
+    "Source": {
+      "title": "Source",
+      "description": "Monitored RSS feed or official institutional news source.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 140 },
+        "url": { "type": "string", "maxLength": 500 },
+        "categoryId": { "type": "string", "maxLength": 80 },
+        "sourceType": { "type": "string", "enum": ["rss", "institution", "blog", "communiqué"] },
+        "active": { "type": "boolean" },
+        "fetchIntervalMinutes": { "type": "number" },
+        "lastFetchedAt": { "type": "string", "maxLength": 64 },
+        "lastError": { "type": "string", "maxLength": 500 },
+        "itemsCollected": { "type": "number" }
+      },
+      "required": ["name", "url", "categoryId", "sourceType", "active", "fetchIntervalMinutes", "itemsCollected"]
+    },
+    "CollectedNews": {
+      "title": "CollectedNews",
+      "description": "Automatically collected news item queued for human editorial validation.",
+      "type": "object",
+      "properties": {
+        "originalTitle": { "type": "string", "maxLength": 300 },
+        "suggestedTitle": { "type": "string", "maxLength": 240 },
+        "originalUrl": { "type": "string", "maxLength": 600 },
+        "sourceName": { "type": "string", "maxLength": 140 },
+        "detectedCategory": { "type": "string", "maxLength": 80 },
+        "aiSummary": { "type": "string", "maxLength": 1200 },
+        "entities": { "type": "array", "description": "Up to 12 named entities" },
+        "reliabilityNote": { "type": "string", "maxLength": 300 },
+        "freshnessLabel": { "type": "string", "maxLength": 80 },
+        "dedupeKey": { "type": "string", "maxLength": 160 },
+        "status": { "type": "string", "enum": ["pending", "needs_verification", "validated", "rejected"] },
+        "reviewerNotes": { "type": "string", "maxLength": 600 },
+        "publishedAt": { "type": "string", "maxLength": 64 },
+        "collectedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": [
+        "originalTitle",
+        "suggestedTitle",
+        "originalUrl",
+        "sourceName",
+        "detectedCategory",
+        "aiSummary",
+        "dedupeKey",
+        "status",
+        "publishedAt",
+        "collectedAt"
+      ]
+    },
+    "EditorialReview": {
+      "title": "EditorialReview",
+      "description": "Human editorial review decision recorded before publication.",
+      "type": "object",
+      "properties": {
+        "collectedNewsId": { "type": "string", "maxLength": 128 },
+        "reviewerUid": { "type": "string", "maxLength": 128 },
+        "reviewerEmail": { "type": "string", "maxLength": 200 },
+        "decision": { "type": "string", "enum": ["validated", "rejected", "needs_verification"] },
+        "notes": { "type": "string", "maxLength": 800 },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["collectedNewsId", "reviewerUid", "reviewerEmail", "decision", "createdAt"]
+    },
+    "NewsletterSubscriber": {
+      "title": "NewsletterSubscriber",
+      "description": "Newsletter subscription record (PII protected: read/list admin-only).",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "frequency": { "type": "string", "enum": ["daily", "weekly"] },
+        "status": { "type": "string", "enum": ["active", "unsubscribed"] },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["email", "frequency", "status", "createdAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Authenticated reader comment on a published article.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "content": { "type": "string", "maxLength": 1200 },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["authorUid", "authorName", "content", "createdAt"]
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "Saved favorite article reference for a signed-in reader.",
+      "type": "object",
+      "properties": {
+        "articleId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 240 },
+        "categoryName": { "type": "string", "maxLength": 100 },
+        "coverImage": { "type": "string", "maxLength": 600 },
+        "savedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["articleId", "title", "categoryName", "coverImage", "savedAt"]
+    },
+    "AutomationLog": {
+      "title": "AutomationLog",
+      "description": "Execution log entry for automated RSS collection and AI analysis jobs.",
+      "type": "object",
+      "properties": {
+        "jobType": { "type": "string", "enum": ["rss_collect", "ai_summarize", "ai_translate", "decision_scan"] },
+        "status": { "type": "string", "enum": ["success", "partial", "error"] },
+        "summary": { "type": "string", "maxLength": 600 },
+        "itemsProcessed": { "type": "number" },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["jobType", "status", "summary", "itemsProcessed", "createdAt"]
+    },
+    "AnalyticsSnapshot": {
+      "title": "AnalyticsSnapshot",
+      "description": "Aggregated daily readership metrics for the admin dashboard.",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "maxLength": 20 },
+        "readers": { "type": "number" },
+        "pageviews": { "type": "number" },
+        "aiReads": { "type": "number" },
+        "africaReads": { "type": "number" }
+      },
+      "required": ["date", "readers", "pageviews", "aiReads", "africaReads"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Private user profiles with role-based access control."
+    },
+    "/users/{userId}/bookmarks/{articleId}": {
+      "schema": { "$ref": "#/entities/Bookmark" },
+      "description": "Owner-only saved favorite articles."
+    },
+    "/authors/{authorId}": {
+      "schema": { "$ref": "#/entities/Author" },
+      "description": "Public editorial staff directory."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Public editorial rubrics."
+    },
+    "/articles/{articleId}": {
+      "schema": { "$ref": "#/entities/Article" },
+      "description": "Published news articles and editorial drafts."
+    },
+    "/articles/{articleId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Reader comments attached to published articles."
+    },
+    "/technology_decisions/{decisionId}": {
+      "schema": { "$ref": "#/entities/TechnologyDecision" },
+      "description": "Tracked legal, regulatory, and strategic tech decisions."
+    },
+    "/sources/{sourceId}": {
+      "schema": { "$ref": "#/entities/Source" },
+      "description": "Monitored RSS feeds and official source definitions."
+    },
+    "/collected_news/{itemId}": {
+      "schema": { "$ref": "#/entities/CollectedNews" },
+      "description": "Automated feed ingestion queue pending editorial review."
+    },
+    "/editorial_reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/EditorialReview" },
+      "description": "Editorial validation audit logs."
+    },
+    "/newsletter_subscribers/{subId}": {
+      "schema": { "$ref": "#/entities/NewsletterSubscriber" },
+      "description": "Newsletter subscription emails (PII admin-read only)."
+    },
+    "/automation_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AutomationLog" },
+      "description": "Logs for RSS collection and AI editorial tasks."
+    },
+    "/analytics/{statId}": {
+      "schema": { "$ref": "#/entities/AnalyticsSnapshot" },
+      "description": "Daily readership and category metrics."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "STRONG MEDIATECH",
+  "description": "L'actualité Tech. L'innovation. L'avenir. Journal numérique dédié à l'intelligence artificielle, aux entreprises Tech, aux régulations mondiales et à l'Afrique Tech.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
